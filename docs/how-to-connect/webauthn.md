@@ -75,3 +75,4 @@ A WebAuthn sign-in doesn't replace multi-factor authentication (MFA). If the use
 - [Sign-in methods](/docs/application/signin-methods)
 - [Multi-factor authentication](/docs/user/multi-factor-authentication)
 - [Set up Face ID sign-in](/docs/how-to-connect/face-id)
+- [Passkeys vs passwords](https://www.casdoor.com/blog/passkey-vs-password)

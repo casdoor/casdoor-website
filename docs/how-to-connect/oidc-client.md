@@ -296,6 +296,7 @@ The mapping is defined in [`object/user.go`](https://github.com/casdoor/casdoor/
 ## See also
 
 - [OAuth 2.0](/docs/how-to-connect/oauth)
+- [PKCE explained](https://www.casdoor.com/blog/pkce)
 - [Casdoor SDKs](/docs/how-to-connect/sdk)
 - [Tokens](/docs/token/overview)
 - [Certificates](/docs/cert/overview)
