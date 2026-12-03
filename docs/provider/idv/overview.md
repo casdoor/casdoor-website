@@ -22,8 +22,8 @@ The easiest way is a free plugin from the **Marketplace**, which works in every 
 
 | Plugin | Checks | For |
 |---|---|---|
-| [Tencent Cloud ID card verification](https://marketplace.casdoor.cn/integrations/tencent-idcard-verification/) | The ID card number and name against China's national database | ID cards of mainland China |
-| [Tencent Cloud phone verification](https://marketplace.casdoor.cn/integrations/tencent-phone-verification/) | That the phone number is registered to the person with the ID card number and name | Phone numbers of mainland China |
+| [Tencent Cloud ID card verification](https://marketplace.casdoor.cn/zh/integrations/tencent-idcard-verification/) | The ID card number and name against China's national database | ID cards of mainland China |
+| [Tencent Cloud phone verification](https://marketplace.casdoor.cn/zh/integrations/tencent-phone-verification/) | That the phone number is registered to the person with the ID card number and name | Phone numbers of mainland China |
 | [Stripe Identity](https://marketplace.casdoor.com/integrations/stripe-identity/) | A photo of a passport, ID card or driver's license and a selfie, then the document number and name | Documents from more than 100 countries |
 
 Install one on the **Marketplace** page; Casdoor adds an ID Verification provider of type **Plugin** with the same name, where you fill in the keys of the service. The Tencent Cloud plugins are listed when Casdoor is in Chinese.
