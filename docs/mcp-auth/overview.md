@@ -10,6 +10,10 @@ The Model Context Protocol (MCP) specification separates the authorization serve
 
 This section explains how to set this up. To manage Casdoor itself from an MCP client, see the [MCP server of Casdoor](/docs/how-to-connect/mcp/overview) instead.
 
+:::tip Try it on a hosted instance
+[Casdoor Cloud](https://www.casdoor.com/pricing?utm_source=casdoor.ai&utm_medium=docs&utm_content=mcp-auth) gives you a dedicated Casdoor instance that we host and keep upgraded, from $9/month with no per-user fees. It is ready to be the authorization server of your MCP server. New accounts get $4 in free credit to try it.
+:::
+
 ## How the parts work together
 
 ```mermaid

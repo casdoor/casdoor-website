@@ -15,6 +15,10 @@ Casdoor works with MCP in two directions:
 - **As an MCP server**: Casdoor offers its own management functions as tools. The pages of this section describe this server.
 - **As a registry of external MCP servers**: Casdoor stores the MCP servers that your organization uses, with their tokens and the tools that you allow. See [Register an external MCP server](/docs/how-to-connect/mcp/overview#registering-external-mcp-servers), and [Put MCP servers behind the Casdoor MCP gateway](/docs/how-to-connect/mcp/gateway) for a complete example with ChatGPT, Claude, Cursor, and VS Code.
 
+:::tip Try it on a hosted instance
+[Casdoor Cloud](https://www.casdoor.com/pricing?utm_source=casdoor.ai&utm_medium=docs&utm_content=mcp-server) gives you a dedicated Casdoor instance that we host and keep upgraded, from $9/month with no per-user fees. Its MCP server at `/api/mcp` is on, and so is dynamic client registration in `built-in`, so MCP clients can connect right away. New accounts get $4 in free credit to try it.
+:::
+
 ## Connect to the Casdoor MCP server {#getting-started}
 
 The endpoint `/api/mcp` accepts `POST` requests with JSON-RPC 2.0 payloads. Before a client calls tools, it completes the initialization handshake.

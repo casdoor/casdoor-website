@@ -10,6 +10,10 @@ An AI agent that is connected to the [Casdoor MCP server](/docs/how-to-connect/m
 
 The agent acts as the user who signed in when it connected, and can do only what that user may do in the console. An admin of an organization manages only that organization.
 
+:::tip Try it on a hosted instance
+[Casdoor Cloud](https://www.casdoor.com/pricing?utm_source=casdoor.ai&utm_medium=docs&utm_content=mcp-agents) gives you a dedicated Casdoor instance that we host and keep upgraded, from $9/month with no per-user fees. Its MCP server at `/api/mcp` is on, and so is dynamic client registration in `built-in`, so an agent can connect right away. New accounts get $4 in free credit to try it.
+:::
+
 ## What each edition offers
 
 | Feature | Community | Commercial | Enterprise |

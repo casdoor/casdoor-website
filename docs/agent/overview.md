@@ -7,6 +7,10 @@ authors: [hsluoyz]
 
 **Agents** are AI agent endpoints registered in Casdoor. Each agent record stores the connection details Casdoor needs to route requests to or authenticate against an external AI agent service.
 
+:::tip Try it on a hosted instance
+[Casdoor Cloud](https://www.casdoor.com/pricing?utm_source=casdoor.ai&utm_medium=docs&utm_content=agents) gives you a dedicated Casdoor instance that we host and keep upgraded, from $9/month with no per-user fees. Register your agents and their MCP servers there without running Casdoor yourself. New accounts get $4 in free credit to try it.
+:::
+
 ## Agent properties
 
 | Field | Description |
