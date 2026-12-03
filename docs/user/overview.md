@@ -115,7 +115,7 @@ Custom tags can restrict application access. See [Application Tags](/docs/applic
 
 ## Identity verification
 
-Casdoor supports identity verification via ID Verification providers. Users can verify their identity by submitting their ID card information and real name, which gets validated through third-party services like Jumio.
+Casdoor supports identity verification via ID Verification providers. Users can verify their identity by submitting their ID card information and real name, which gets validated through third-party services such as Tencent Cloud for ID cards of mainland China and Stripe Identity for passports and other documents. See [ID verification providers](/docs/provider/idv/overview).
 
 When a user completes identity verification:
 

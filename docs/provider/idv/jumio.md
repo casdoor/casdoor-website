@@ -7,6 +7,12 @@ authors: [hsluoyz]
 
 [Jumio](https://www.jumio.com/) verifies government-issued IDs and supports KYC flows. Configure it as an **ID Verification** provider in Casdoor.
 
+:::warning
+
+A Jumio check is finished by the user on Jumio's page, which this provider does not support yet, so verification with it always fails. To verify passports and other documents from outside mainland China, use the free [Stripe Identity](https://marketplace.casdoor.com/integrations/stripe-identity/) plugin from the Marketplace instead, see the [overview](/docs/provider/idv/overview).
+
+:::
+
 ## Prerequisites
 
 You need:
@@ -39,26 +45,10 @@ Edit the application, add the Jumio provider in the Providers section, and save.
 
 ## How Verification Works
 
-When a user initiates identity verification:
-
-1. Casdoor calls the Jumio API with the user's ID information
-2. Jumio initiates a verification transaction and returns a transaction reference
-3. The user completes the verification workflow (in production scenarios, this involves document upload and selfie capture)
-4. Jumio validates the submitted documents against the provided information
-5. Upon successful verification, the user's account is marked as verified in Casdoor
-
-## Testing the Provider
-
-You can test your Jumio configuration from the provider edit page:
-
-1. Ensure you have ID card information and real name filled in your user profile
-2. Navigate to the provider edit page
-3. Use the test functionality to verify that the provider is properly configured
-4. Check the response to confirm successful API communication
+Casdoor checks the credentials and the user's ID information, then reports that the user has to finish the check on Jumio's page, which is not supported yet. The user is not marked as verified.
 
 ## Important Notes
 
 - Verification is a one-time process per user. Once verified, users cannot modify their identity information
-- The current implementation initiates the verification workflow through Jumio's API v4
 - For production deployments, ensure your Jumio account has sufficient API call quotas
 - All verification attempts are logged for audit purposes
