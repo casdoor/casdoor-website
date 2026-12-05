@@ -859,6 +859,8 @@ module.exports = {
         "agent/token-vault",
         "agent/ai-connections",
         "agent/ssf",
+        "agent/authzen",
+        "agent/untrusted-content",
       ],
     },
     {

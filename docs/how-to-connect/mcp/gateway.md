@@ -185,6 +185,7 @@ A client that uses a client ID metadata document gets one application in Casdoor
 | The user may sign in to `app-tickets` | Gateway | HTTP 401 |
 | The token was issued for this server ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)) | Gateway | HTTP 401: "The access token is for another resource" |
 | The tool is in the list and allowed | Gateway | JSON-RPC error, the call isn't forwarded |
+| A high-risk tool isn't called after the agent read untrusted content, when the server has an [untrusted content policy](/docs/agent/untrusted-content) | Gateway | JSON-RPC error, or the user is asked to approve the call |
 | The client is a client that registered itself | Every API | Its tokens can only call the sign-in flow, `/api/userinfo`, `/api/mcp`, and `/api/server/*`, never the management APIs |
 
 Clients request the token with `resource=https://auth.example.com/api/server/acme/tickets`, and Casdoor puts that URL in the `aud` claim. A token for another MCP server, even one of the same organization, doesn't work here, so a malicious server can't replay the tokens that it receives.

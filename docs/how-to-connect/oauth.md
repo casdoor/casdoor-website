@@ -658,6 +658,40 @@ A token of an external issuer can be the subject token too, without a client sec
 
 An agent can also exchange the user's access token for the user's token at another service, such as GitHub or Google, with `requested_token_type` set to `urn:casdoor:params:oauth:token-type:federated-access-token`. See [Token vault](/docs/agent/token-vault).
 
+### Delegate to an agent for one task {#task-tokens}
+
+When an agent acts for a user, or hands part of the work on to another agent, give it a token that can do only that task. A token exchange request takes these optional parameters too:
+
+| Parameter | Description |
+|---|---|
+| `actor_token` | An access token of the agent that will act. The `act` claim of the new token names its application, and its agent when the application belongs to one. Without `actor_token`, the requesting client is the actor when it's an agent. When the subject token already has an `act` claim, it's nested in the new one, so the token tells the whole chain, for example `{"sub": "agent-b", "act": {"sub": "agent-a"}}` |
+| `actor_token_type` | `urn:ietf:params:oauth:token-type:access_token` (default) or `urn:ietf:params:oauth:token-type:jwt` |
+| `authorization_details` | A JSON array of [Rich Authorization Requests (RFC 9396)](https://datatracker.ietf.org/doc/html/rfc9396) that describes the task, for example `[{"type":"repository_access","locations":["https://api.github.com/repos/my-org/app"],"actions":["read"]}]` |
+| `expires_in` | The lifetime of the new token in seconds. It can only be shorter than the **Access token expire** of the application |
+| `max_uses` | How many times the new token can be used |
+
+Casdoor narrows the new token as follows:
+
+- **Authorization details.** Without `authorization_details`, the new token keeps those of the subject token. With it, when the subject token has authorization details, each requested detail must be covered by one of them: it keeps every field of that detail with the same value or a narrower one, such as a subset of an array, and may add fields that restrict it further. Otherwise, Casdoor returns `invalid_authorization_details`. When the subject token has none, each `type` must be in **Authorization details types** of the application. The token response, the `authorization_details` claim of the access token, and the [introspection](/docs/how-to-connect/oauth#how-to-verify-access-token) response carry the details, so that the API that runs the task can check them.
+- **Lifetime and uses.** A token with `expires_in` or `max_uses` has no refresh token. Every call to a Casdoor API with the token, every introspection of it, and every use of it as `actor_token` or as the subject token of the [token vault](/docs/agent/token-vault) counts as one use. When no use is left, introspection returns `"active": false` and Casdoor APIs refuse it with `The access token has been used up`.
+- **Exchanging a narrowed token.** A token exchanged from a token with `max_uses`, or from a token that has an `act` claim, never outlives it. A token with `max_uses` hands its remaining uses on to the new token and is used up itself, so a chain of agents can't multiply the uses that the user granted.
+
+To limit how long the chain can get, set **Max delegation depth** on the **OIDC/OAuth** tab of the application. Casdoor counts the agents in the `act` claim of the new token, and refuses the exchange with `invalid_grant` when the count is above the limit of the requesting application or of the `audience` application. `0` means no limit.
+
+For example, an orchestrator agent gives a coding agent a token that can read one repository, for ten minutes and for at most five calls:
+
+```bash
+curl -X POST https://<casdoor-host>/api/login/oauth/access_token \
+  -d grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
+  -d client_id=<orchestrator-client-id> \
+  -d client_secret=<orchestrator-client-secret> \
+  -d subject_token=<user-access-token> \
+  -d actor_token=<coding-agent-access-token> \
+  -d 'authorization_details=[{"type":"repository_access","locations":["https://api.github.com/repos/my-org/app"],"actions":["read"]}]' \
+  -d expires_in=600 \
+  -d max_uses=5
+```
+
 ## JWT bearer grant
 
 With the [JWT bearer grant (RFC 7523)](https://datatracker.ietf.org/doc/html/rfc7523), a client gets an access token by presenting a signed JWT assertion instead of a client secret. Use it for service-to-service calls in which the client holds a private key and you don't want to share a long-lived secret.
@@ -709,14 +743,19 @@ With federated credentials, an application trusts the tokens of an external Open
    | Column | Description |
    |---|---|
    | **Issuer** | The issuer of the external tokens. It must equal the `iss` claim exactly, for example `https://token.actions.githubusercontent.com` |
-   | **JWKS URL** | The URL of the signing keys of the issuer. If you leave it empty, Casdoor reads `jwks_uri` from `<issuer>/.well-known/openid-configuration`, whose `issuer` must match |
+   | **JWKS URL** | The URL of the signing keys of the issuer. If you leave it empty, Casdoor reads `jwks_uri` from `<issuer>/.well-known/openid-configuration`, whose `issuer` must match. For an issuer that Casdoor can't reach, such as a Kubernetes cluster in a private network, paste the JWKS itself, a JSON object that starts with `{` |
    | **Subject** | Required. The `sub` claim to accept. `*` matches any text, for example `repo:my-org/my-repo:*` |
+   | **Conditions** | Optional. Other claims that the token must have, each as `claim=pattern`, for example `repository_owner=my-org` or `kubernetes.io.namespace=prod`. The pattern can use `*` like **Subject**. A dotted name reads a nested claim, and a claim that is an array matches when any of its items matches. The token must meet every condition of the row |
    | **Audience** | The `aud` value to accept. If you leave it empty, Casdoor accepts its own origin, its token endpoint `https://<casdoor-host>/api/login/oauth/access_token`, or the client ID of the application |
    | **User** | The user that the token stands for: a username, or `{claim}` to take the username from a claim, for example `{email}`. If you leave it empty, the token stands for the application itself |
    | **Enable signup** | Create the mapped user when it doesn't exist yet, on its first sign-in with a token of this issuer. Available only when **User** is set |
 
 1. In **Grant types**, turn on the grant that the workload uses.
 1. Click **Save**.
+
+**Add from template** adds a row with the issuer and the form of the subject of a common workload: GitHub Actions, GitLab CI/CD, a Kubernetes service account, SPIFFE / SPIRE, a Google Cloud service account, an Azure managed identity, HCP Terraform, or CircleCI. Replace the uppercase placeholders, such as `OWNER/REPO`, with your own values.
+
+To check a row before a workload uses it, click **Test a token** and paste a token of the issuer, for example the ID token of a GitHub Actions job. Casdoor verifies it against the rows on the page, including the changes that you haven't saved, and shows why it's rejected, or the row it matches and the user it stands for, with all of its claims. The test creates no user and issues no token.
 
 The workload then presents its external token in one of three ways:
 
@@ -740,6 +779,7 @@ Casdoor verifies an external token as follows:
 - The signing algorithm is one of RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, ES512, or EdDSA.
 - The token must have an `exp` claim. Casdoor allows one minute of clock skew.
 - A token of a trusted issuer whose subject matches no row fails, for example with `the subject: <sub> of issuer: <issuer> is not trusted by application: [<application>]`.
+- A token whose subject matches a row but that misses a condition of the row fails, for example with `the claim: repository_owner of the token does not match: my-org, so it is not trusted by application: [<application>]`.
 
 With **User** empty, the new token is an application token, as with the client credentials grant, without a refresh token or an ID token. Otherwise, it's a token of the mapped user in the organization of the application. If the token lacks the claim, Casdoor returns `invalid_grant`. If the user doesn't exist, Casdoor returns `invalid_grant` too, unless **Enable signup** is on for the row.
 

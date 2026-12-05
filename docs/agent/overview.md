@@ -26,6 +26,8 @@ authors: [hsluoyz]
 
 A disabled or expired agent can't use its existing tokens, start [CIBA](/docs/how-to-connect/oauth#ciba) requests or use the users' [connected accounts](/docs/agent/token-vault). See [AI connections](/docs/agent/ai-connections) for what acts for your users, and [SSF event streams](/docs/agent/ssf) to tell the systems that trust the agent's tokens.
 
+To keep what an agent can do small, give it [a token for one task](/docs/how-to-connect/oauth#task-tokens), let your APIs and RAG retrievers ask Casdoor with the [AuthZEN decision API](/docs/agent/authzen), and [block high-risk tools after it reads untrusted content](/docs/agent/untrusted-content). Workloads such as CI jobs and Kubernetes pods sign in with [federated credentials](/docs/how-to-connect/oauth#federated-credentials) instead of a client secret.
+
 ## Managing agents
 
 Navigate to **Agents** in the Casdoor sidebar to view, create, and manage agents.
