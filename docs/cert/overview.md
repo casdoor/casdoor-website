@@ -48,6 +48,8 @@ JWT certificates sign and verify JSON Web Tokens. When a user signs in, the acce
 
 Casdoor supports both RSA and ECDSA signing algorithms for JWT tokens. While RSA (RS256, RS384, RS512) has been the traditional choice, ECDSA algorithms (ES256, ES384, ES512) offer smaller signature sizes and faster signature verification with equivalent security levels. This helps reduce token size on mobile or improve performance in high-throughput scenarios.
 
+An application can also sign its tokens with HMAC instead of a certificate: set its **Token signing method** to HS256, HS384, or HS512, and Casdoor signs the access, refresh, ID, and logout tokens of that application with its client secret, as [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html#Symmetric) describes. Only the application, which knows the client secret, can verify these tokens, and they are not in the JWKS, so use HMAC only when the application's backend verifies the tokens itself. The client secret must be at least 32 characters for HS256, 48 for HS384, and 64 for HS512 (a generated client secret has 40). Tokens for other parties, such as DPoP-bound, ID-JAG, and MCP gateway tokens, are still signed with the certificate.
+
 For JWT certificates, choose RSA or ECDSA based on security and compatibility. When configuring the Casdoor SDK, use the public key from the certificate edit page (copy or download).
 
 ![Certs Management](/img/how-to-connect/sdk/howto_cert_list.png)
