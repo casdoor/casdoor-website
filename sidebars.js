@@ -856,6 +856,9 @@ module.exports = {
       link: {type: "generated-index"},
       items: [
         "agent/overview",
+        "agent/token-vault",
+        "agent/ai-connections",
+        "agent/ssf",
       ],
     },
     {

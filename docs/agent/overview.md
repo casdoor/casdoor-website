@@ -20,6 +20,11 @@ authors: [hsluoyz]
 | **Listening URL** | The agent's endpoint URL |
 | **Token** | Bearer token used to authenticate requests to the agent |
 | **Application** | The Casdoor application this agent is associated with |
+| **Manager** | The user responsible for the agent. If the manager is deleted or forbidden, the agent shows as **Orphaned** |
+| **Is forbidden** | Stops the agent at once |
+| **Expire time** | After this time, the agent can no longer act |
+
+A disabled or expired agent can't use its existing tokens, start [CIBA](/docs/how-to-connect/oauth#ciba) requests or use the users' [connected accounts](/docs/agent/token-vault). See [AI connections](/docs/agent/ai-connections) for what acts for your users, and [SSF event streams](/docs/agent/ssf) to tell the systems that trust the agent's tokens.
 
 ## Managing agents
 

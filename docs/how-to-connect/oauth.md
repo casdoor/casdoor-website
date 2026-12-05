@@ -381,7 +381,7 @@ To share the requests between replicas, set `redisEndpoint` in `conf/app.conf`. 
 
 With [OpenID Connect Client-Initiated Backchannel Authentication (CIBA)](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html), the sign-in starts somewhere other than the user's browser: an agent in a call center, a bank counter, a point-of-sale terminal, or an AI agent that needs the user's approval. The application names the user, Casdoor asks the user to approve on their own device, and the application gets the tokens without a redirect. Casdoor supports the poll mode.
 
-1. Turn on **CIBA** in **Grant types** of the application, and add an **Email** provider to its **Providers**. Casdoor emails the user the link to approve.
+1. Turn on **CIBA** in **Grant types** of the application, and tell Casdoor how to reach the user: add an **Email** provider to its **Providers**, or a [webhook](/docs/webhooks/overview) of the event `ciba-request`, or both. Casdoor emails the user the link to approve, and the webhook can push it by SMS or to a messaging app.
 1. Send the request to the backchannel authentication endpoint, with the client credentials:
 
    ```bash
@@ -395,6 +395,7 @@ With [OpenID Connect Client-Initiated Backchannel Authentication (CIBA)](https:/
    | `id_token_hint` | An ID token that Casdoor issued to the application for the user. Send this or `login_hint`, not both. |
    | `binding_message` | Optional, at most 100 characters. Show the same text on your side, so that the user can tell the request is yours. |
    | `requested_expiry` | Optional, seconds the request stays valid. The default is 300, the maximum 1800. |
+   | `authorization_details` | Optional, a JSON array of [Rich Authorization Requests (RFC 9396)](https://datatracker.ietf.org/doc/html/rfc9396) that describes the action to approve, for example `[{"type":"payment_initiation","instructedAmount":{"currency":"EUR","amount":"123.50"},"creditorName":"Merchant A"}]`. Each `type` must be in **Authorization details types** of the application. |
 
    The response:
 
@@ -406,16 +407,22 @@ With [OpenID Connect Client-Initiated Backchannel Authentication (CIBA)](https:/
    }
    ```
 
-1. Casdoor emails the user a link to `https://<casdoor-host>/ciba/<organization>/<id>`. The user signs in there, sees the application, the binding message, and the scope, and approves or denies.
+1. Casdoor sends the user a link to `https://<casdoor-host>/ciba/<organization>/<id>`. The user signs in there, sees the application, the [agent](/docs/agent/overview) that asks if the application is one, the binding message, the scope, and each field of the action, and approves or denies. The user can also find the request under **Approvals** on their account page.
 1. Meanwhile, poll the token endpoint every `interval` seconds:
 
    ```bash
    curl -u ClientId:ClientSecret https://<casdoor-host>/api/login/oauth/access_token      -d grant_type=urn:openid:params:grant-type:ciba      -d auth_req_id=AUTH_REQ_ID
    ```
 
-   Until the user answers, the response is the error `authorization_pending`. Polling faster than `interval` returns `slow_down` and adds 5 seconds to the interval. After the user approves, the response contains the access token, ID token, and refresh token. A denied request returns `access_denied`, an expired one `expired_token`.
+   Until the user answers, the response is the error `authorization_pending`. Polling faster than `interval` returns `slow_down` and adds 5 seconds to the interval. After the user approves, the response contains the access token, ID token, and refresh token. A denied request returns `access_denied`, an expired one `expired_token`. An `auth_req_id` gives tokens only once.
 
-The backchannel authentication endpoint returns `unknown_user_id` when no user matches the hint, and `access_denied` when the user has no email address. Casdoor keeps pending CIBA requests in memory: with several replicas, route the requests of one client to the same replica.
+   With `authorization_details`, the token response, the `authorization_details` claim of the access token, and the [introspection](/docs/how-to-connect/oauth#how-to-verify-access-token) response carry the approved action, so that the API that runs it can check that it is the action the user approved.
+
+The backchannel authentication endpoint returns `unknown_user_id` when no user matches the hint, `invalid_authorization_details` when a `type` isn't allowed, and `access_denied` when Casdoor can email the user only and the user has no email address. Casdoor stores CIBA requests in its database, so several replicas share them.
+
+Only the user can answer a request, in the browser. Casdoor refuses an answer sent with an access token, an access key, or client credentials, so that an agent holding the user's token can't approve its own request.
+
+The webhook of `ciba-request` receives the request with the fields `link`, `message` (a one-line summary of the action), `agent`, `bindingMessage`, `authorizationDetails`, and `expireTime`. A webhook of a messaging provider can use `${link}` and `${message}` in its content.
 
 ## Resource owner password credentials grant
 
@@ -648,6 +655,8 @@ Casdoor also refuses the exchange in these cases:
 | The `audience` application isn't in the organization of the user, and isn't shared | `invalid_target` |
 
 A token of an external issuer can be the subject token too, without a client secret. See [Federated credentials](/docs/how-to-connect/oauth#federated-credentials).
+
+An agent can also exchange the user's access token for the user's token at another service, such as GitHub or Google, with `requested_token_type` set to `urn:casdoor:params:oauth:token-type:federated-access-token`. See [Token vault](/docs/agent/token-vault).
 
 ## JWT bearer grant
 
@@ -907,6 +916,8 @@ Read the token from `/api/get-account`:
 ```
 
 Casdoor returns `originalToken` only to the user and to administrators. For all other requesters, it masks the field.
+
+For AI agents, use the [token vault](/docs/agent/token-vault) instead: Casdoor keeps the refresh token, refreshes the access token when it expires, and gives it only to the agents the user allowed.
 
 ## See also
 
