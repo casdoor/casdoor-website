@@ -28,6 +28,8 @@ A disabled or expired agent can't use its existing tokens, start [CIBA](/docs/ho
 
 To keep what an agent can do small, give it [a token for one task](/docs/how-to-connect/oauth#task-tokens), let your APIs and RAG retrievers ask Casdoor with the [AuthZEN decision API](/docs/agent/authzen), and [block high-risk tools after it reads untrusted content](/docs/agent/untrusted-content). Workloads such as CI jobs and Kubernetes pods sign in with [federated credentials](/docs/how-to-connect/oauth#federated-credentials) instead of a client secret.
 
+To let agents find and call each other, publish [signed A2A agent cards](/docs/agent/a2a) and choose which agents may call each one. To let websites tell your agents from scrapers, have Casdoor [sign their requests with Web Bot Auth](/docs/agent/web-bot-auth).
+
 ## Managing agents
 
 Navigate to **Agents** in the Casdoor sidebar to view, create, and manage agents.
