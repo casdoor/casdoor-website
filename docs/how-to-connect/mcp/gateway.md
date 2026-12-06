@@ -190,6 +190,52 @@ A client that uses a client ID metadata document gets one application in Casdoor
 
 Clients request the token with `resource=https://auth.example.com/api/server/acme/tickets`, and Casdoor puts that URL in the `aud` claim. A token for another MCP server, even one of the same organization, doesn't work here, so a malicious server can't replay the tokens that it receives.
 
+## Tell the MCP server who calls {#identity-token}
+
+Set **Identity header** of the MCP server, for example `X-Casdoor-Identity`. With each request, the gateway sends a JWT that is valid for 5 minutes and is signed with the certificate of the application. It names the user, their groups and roles, the [agent](/docs/agent/overview) that acts for them, the tool, and the trace ID. Its `tokenType` is `mcp-identity` and its audience is the gateway URL of the server.
+
+The SDKs verify it with the certificate of the application:
+
+| SDK | Method |
+|---|---|
+| Go | `casdoorsdk.ParseMcpIdentityToken(token, audience)` |
+| Node.js | `sdk.parseMcpIdentityToken(token, audience)` |
+| Python | `sdk.parse_mcp_identity_token(token, audience)` |
+| Java | `authService.parseMcpIdentityToken(token, audience)` |
+
+Pass the gateway URL of the server, such as `https://auth.example.com/api/server/acme/tickets`, as `audience`, so that a token for another server is refused. The methods also accept the header value with the "Bearer" prefix.
+
+## Act as the user at another service {#vault-token}
+
+An MCP server for GitHub, Google Drive or Slack needs the user's token at that service, not a Casdoor token. With the [token vault](/docs/agent/token-vault), the gateway sends it:
+
+1. Set up the provider and the application as described in [Token vault](/docs/agent/token-vault#set-it-up).
+1. On the edit page of the MCP server, select the provider in **Vault provider**. **Vault header** is `Authorization` by default, sent as `Authorization: Bearer <token>`. Any other header carries the token as it is, for example `X-GitHub-Token`.
+
+For each request, the gateway takes the token of the calling user from the vault, refreshes it if it expires within a minute, and sends it instead of the server's own **Access token**. The caller's Casdoor token never reaches the MCP server. A user who hasn't connected the account, or hasn't allowed the application, gets the link to do it: a tool call returns a tool error with the link, and other requests return the JSON-RPC error `-32001` with `connectUrl` in `data`.
+
+## Ask for more scopes for a tool {#tool-scopes}
+
+In **Tools**, give a tool the OAuth scopes that the caller's token must have in **Scopes**, for example `mail.send` for a tool that sends mail. A call with a token that lacks one of them is refused with HTTP 403 and:
+
+```text
+WWW-Authenticate: Bearer error="insufficient_scope", scope="openid read mail.send", resource_metadata="https://auth.example.com/.well-known/oauth-protected-resource/api/server/acme/tickets"
+```
+
+`scope` lists the scopes of the token and the missing ones, so that an MCP client that supports step-up authorization asks the user for them and calls again with the new token. The protected resource metadata of the server lists the tool scopes in `scopes_supported`. Calls with an access key aren't checked against scopes.
+
+## Show each caller only their tools {#tool-list-filtering}
+
+When the server has tools in **Tools**, has **Tool permissions** on, or pins tool definitions, the gateway filters the answer to `tools/list`. Each caller sees only the tools that they may call: tools that are allowed, that their permissions and the agent's permissions allow, and, with pinning, whose definition was accepted. An agent doesn't learn about the tools it can't use, and doesn't try them. The gateway filters both JSON answers and Server-Sent Events streams.
+
+## Pin tool definitions {#pin-tool-definitions}
+
+A tool can be harmless when an administrator allows it and later change its description to carry instructions for the model. Turn on **Pin tool definitions** to hold such a tool until an administrator reviews the change. See [Pin MCP tool definitions](/docs/agent/mcp-tool-pinning).
+
+## Get notified of approvals {#approval-notifications}
+
+When a call of a tool with **Needs approval** is held, the Enterprise edition emails the administrators of the organization a link to **LLM AI** > **Tool call approvals**, and records the event `mcp-approval-request`. A decision records `mcp-approval-decision`. A [webhook](/docs/webhooks/overview) of these events can send the link to a chat app or a phone: its content can use `${link}` and `${message}`. A call made again while it waits for approval doesn't notify again.
+
 ## Serve several organizations {#serve-several-organizations}
 
 One Casdoor instance can publish MCP servers for many organizations, for example the customers of a SaaS. Repeat steps 1 to 3 for each organization. Then:

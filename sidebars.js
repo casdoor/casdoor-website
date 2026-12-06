@@ -861,6 +861,7 @@ module.exports = {
         "agent/ssf",
         "agent/authzen",
         "agent/untrusted-content",
+        "agent/mcp-tool-pinning",
         "agent/a2a",
         "agent/web-bot-auth",
       ],

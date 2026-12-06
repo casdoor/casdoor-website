@@ -1,6 +1,6 @@
 ---
-title: SSF event streams
-description: Push CAEP and RISC security events to MCP servers and APIs when sessions are revoked, users are disabled or passwords change.
+title: SSF event streams and receivers
+description: Push CAEP and RISC security events to MCP servers and APIs when sessions are revoked, users are disabled or passwords change, and receive such events from Google, Microsoft Entra ID and Okta.
 keywords: [SSF, Shared Signals, CAEP, RISC, security event token, SET, revocation, MCP]
 authors: [hsluoyz]
 ---
@@ -61,6 +61,29 @@ Each event is a Security Event Token (RFC 8417): a JWT with the header `typ: sec
   }
 }
 ```
+
+## Receive events from other providers {#receivers}
+
+Casdoor can also be the receiver. When users sign in through Google, Microsoft Entra ID or Okta, these providers can tell Casdoor that a session was revoked, a password changed or an account was disabled. Casdoor then ends the user's access, including what agents hold for them.
+
+Open **LLM AI > SSF Receivers** and add a receiver:
+
+| Field | Description |
+|---|---|
+| **Enabled** | Turn on to accept events. |
+| **Issuer** | The `iss` of the transmitter's events, for example `https://accounts.google.com`. |
+| **Audience** | The `aud` that the transmitter puts in the events. |
+| **JWKS URI** | The keys that sign the events. Leave it empty to discover them from `/.well-known/ssf-configuration` or `/.well-known/risc-configuration` of the issuer, or paste a JWKS document. |
+| **Authorization header** | Optional. When set, each push must carry this `Authorization` header. |
+| **Subject provider** | The provider whose accounts the subjects are, for example the Google provider. |
+| **Revoke tokens**, **Revoke vault grants**, **Sign out sessions** | What Casdoor does for the user. |
+| **Disable the user when the account is disabled** | Forbid the user on RISC `account-disabled` and `account-purged`. |
+
+Give the **Endpoint URL** of the receiver, `https://<casdoor-host>/api/ssf/receive/<organization>/<name>`, to the transmitter as the push delivery endpoint of its stream. Casdoor answers `202 Accepted`, or `400` with `err` and `description` (RFC 8935) when the signature, the issuer or the audience is wrong.
+
+Casdoor acts on CAEP `session-revoked`, `credential-change` and `token-claims-change`, and on RISC `sessions-revoked`, `tokens-revoked`, `account-credential-change-required`, `account-disabled`, `account-purged` and `credential-compromise`. It expires the user's tokens, deletes their [connected accounts](/docs/agent/token-vault), ends their sessions, and sends `session-revoked` on to the receivers of its own [streams](#create-a-stream). It finds the user from a subject of the format `email`, `phone_number`, `iss_sub` (the account at the subject provider, or a Casdoor user ID) or `opaque`, and also reads the older RISC `subject_type`. An event with a `jti` that was received before is acknowledged without acting again.
+
+The receiver page shows the latest events: the event types, the user, what Casdoor did and the result.
 
 ## Manage the stream from the receiver
 

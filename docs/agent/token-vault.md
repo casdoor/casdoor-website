@@ -56,6 +56,10 @@ When the token expires within a minute, Casdoor refreshes it with the refresh to
 | `unauthorized_client` | The provider isn't in **Connected account providers** of the application, or the [agent](/docs/agent/overview) is disabled or expired. |
 | `invalid_grant` | The service refused to refresh the token, for example because the user revoked it there. `error_description` contains the link to connect again. |
 
+## Through the MCP gateway
+
+An MCP server behind the Casdoor [MCP gateway](/docs/how-to-connect/mcp/gateway) doesn't have to exchange tokens itself. Select the provider in **Vault provider** of the MCP server, and the gateway sends the calling user's token with each request. See [Act as the user at another service](/docs/how-to-connect/mcp/gateway#vault-token).
+
 ## What users see
 
 The link opens a page that names the agent, the service and the scopes. The user signs in to Casdoor if needed, connects the account at the service, and Casdoor lets the agent use it. If the account is connected already, one click allows the agent.

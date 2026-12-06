@@ -420,6 +420,8 @@ With [OpenID Connect Client-Initiated Backchannel Authentication (CIBA)](https:/
 
 The backchannel authentication endpoint returns `unknown_user_id` when no user matches the hint, `invalid_authorization_details` when a `type` isn't allowed, and `access_denied` when Casdoor can email the user only and the user has no email address. Casdoor stores CIBA requests in its database, so several replicas share them.
 
+To keep evidence of what the user approved, turn on **Require passkey for approval** on the **OIDC/OAuth** tab of the application. The user then approves by signing with a passkey that they registered on their account page, with user verification such as a fingerprint or a PIN. The WebAuthn challenge is a hash of the request ID, the client, the user, the scope, the binding message and the authorization details, plus a fresh nonce, so the signature covers this action and can't be replayed for another. Casdoor stores the assertion with the request, as `approvalMethod: "Passkey"` and `approvalEvidence`. Denying doesn't need a passkey.
+
 Only the user can answer a request, in the browser. Casdoor refuses an answer sent with an access token, an access key, or client credentials, so that an agent holding the user's token can't approve its own request.
 
 The webhook of `ciba-request` receives the request with the fields `link`, `message` (a one-line summary of the action), `agent`, `bindingMessage`, `authorizationDetails`, and `expireTime`. A webhook of a messaging provider can use `${link}` and `${message}` in its content.
