@@ -62,6 +62,7 @@ Turn on **Use organization issuer** for the organization first. Without it, the 
 |---|---|---|
 | Access token | The tools that the scopes of the token allow. See [MCP authorization and scopes](/docs/how-to-connect/mcp/authorization) | Automation and MCP clients. This is the recommended method |
 | Client ID and client secret | The tools that the application may use | Service accounts |
+| Access key and access secret | The tools that the user of the key may use | MCP clients that only send fixed headers |
 | Session cookie | All tools, without scope checks | Interactive use in the browser |
 
 With an access token:
@@ -81,6 +82,18 @@ curl -X POST https://your-casdoor.com/api/mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
+
+With an access key that a user creates on the **Keys** page, for clients such as Google Antigravity that can't do OAuth and only send fixed headers. The changes are recorded under that user, and deleting the key cuts the client off:
+
+```bash
+curl -X POST https://your-casdoor.com/api/mcp \
+  -H "X-Casdoor-Access-Key: YOUR_ACCESS_KEY" \
+  -H "X-Casdoor-Access-Secret: YOUR_ACCESS_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Don't give the client ID and client secret of `app-built-in` to an agent: they act as the global admin, and the changes can't be traced to a person.
 
 ## Unauthenticated requests {#handling-unauthenticated-requests}
 
