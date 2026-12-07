@@ -25,13 +25,13 @@ The card needs the **Listening URL** of the agent, which goes into `supportedInt
 
 ## Read the card
 
-```
+```http
 GET /api/get-agent-card?id=<organization>/<agent>
 ```
 
 returns the card as plain JSON, without the usual `status` and `data` wrapper, so A2A clients can read it directly. Point an `/.well-known/agent-card.json` on the agent's own domain to this URL, or fetch it from Casdoor.
 
-```
+```http
 GET /api/get-agent-cards?owner=<organization>
 ```
 

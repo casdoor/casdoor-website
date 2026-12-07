@@ -25,7 +25,7 @@ The key leaves the directory and Casdoor stops signing when you turn it off, or 
 
 ## The directory
 
-```
+```http
 GET /.well-known/http-message-signatures-directory
 ```
 
