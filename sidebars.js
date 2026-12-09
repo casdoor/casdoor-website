@@ -599,6 +599,7 @@ module.exports = {
       link: {type: "generated-index"},
       items: [
         "cert/overview",
+        "cert/post-quantum",
       ],
     },
     {
