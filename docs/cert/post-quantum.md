@@ -22,7 +22,7 @@ A large quantum computer running Shor's algorithm breaks RSA and elliptic-curve 
 
 The ML-DSA algorithms follow [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964) (ML-DSA in JOSE) and [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881) (ML-DSA in X.509). The hybrid ones are the composite signatures of [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073) with the JOSE algorithm names of [draft-ietf-jose-pq-composite-sigs](https://datatracker.ietf.org/doc/draft-ietf-jose-pq-composite-sigs/): a token is valid only if both the ML-DSA signature and the classical signature are valid, so it stays safe as long as either algorithm is unbroken. ML-DSA is new; the hybrid algorithms protect you if a flaw is found in it or in its implementation, which is why we recommend them for the move.
 
-Tokens get larger: an access token signed with ML-DSA-65 is about 5 KB instead of about 1.2 KB with RS256. Check that the proxies and cookies on the way accept that size, or send tokens in the `Authorization` header rather than in a cookie.
+Tokens get larger: the signature alone grows from 342 characters with RS256 to about 4,500 with ML-DSA-65-ES256, so an access token of about 2.5 KB becomes about 6.7 KB. Check that the proxies and cookies on the way accept that size, or send tokens in the `Authorization` header rather than in a cookie.
 
 ## Sign tokens with ML-DSA
 
