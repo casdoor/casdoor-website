@@ -18,6 +18,7 @@ This guide explains how to add providers to an application, so that users can si
 
 - Add a provider to an application.
 - Choose the rule that decides when Casdoor uses an email or SMS provider.
+- Require users who sign in with an identity provider to verify a phone number or an email address.
 
 #### What you need
 
@@ -69,6 +70,42 @@ When an application has several Email or SMS providers, Casdoor picks one for ea
 1. Otherwise, the first row with the rule `All` wins.
 
 A later row with the same rule as an earlier row is never used, and the **Providers** tab shows "Never used, an earlier row already carries this rule" on it.
+
+## Require a verified phone or email {#required-contact}
+
+Some identity providers, such as WeChat, don't return a phone number or an email address. To make sure that every user who signs in through such a provider has a contact that you can reach, set **Required contact** on the row of the provider. The column appears for OAuth and SAML providers.
+
+| Value | The user needs |
+|---|---|
+| `None` | Nothing. This is the default |
+| `Phone` | A verified phone number |
+| `Email` | A verified email address |
+| `Phone or Email` | A verified phone number or a verified email address |
+| `Phone and Email` | Both |
+
+The application also needs an SMS provider, an email provider, or both, with the rule `All` or `Reset Password`, to send the codes.
+
+### What happens at sign-in
+
+1. The user signs in through the provider and completes multi-factor authentication (MFA) if it is on.
+1. If the user doesn't have the contact, Casdoor doesn't issue an authorization code or a token. The sign-in page takes the user to the prompt page, which asks for the phone number or the email address and a code that Casdoor sends to it.
+1. After the user enters the code, the sign-in continues and your application receives the authorization code.
+
+Casdoor checks the requirement on the server, before it issues a code or a token. The sign-in API, silent sign-in, `/login/oauth/authorize`, the consent page, and the device flow all check it, so a client that calls the API directly can't skip it. Instead of a code, `/api/login` returns `RequiredContact` in `data` and the part that is still missing, such as `Phone`, in `data2`.
+
+Until the user verifies the contact, the session can only read the account, send a code, verify the phone number or the email address, and merge accounts. Every other API treats the session as not signed in.
+
+The check runs at every sign-in through the provider, for new and returning users. A user who closes the prompt page is asked again at the next sign-in. Sign-in with other methods, such as a password, isn't affected.
+
+If the phone number or the email address already belongs to another user, the user can merge the two accounts on the prompt page. The requirement then applies to the account that is kept.
+
+### What counts as verified
+
+- A phone number or email address that the user confirmed with a code in Casdoor: at sign-up, at sign-in with a code, when changing it on the account page, or when setting up SMS MFA.
+- A phone number or email address that the provider reports as verified. See [Map OAuth claims to user fields](/docs/provider/oauth/user-mapping#verified-email-and-phone).
+- The phone number and email address that a user already had before Casdoor added this setting, so turning it on doesn't ask existing users again. If the user later changes to a new one without a code, the new one has to be verified.
+
+A phone number or email address that the user only typed in, or that the provider returns without marking it as verified, doesn't count.
 
 ## See also
 

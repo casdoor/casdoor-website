@@ -78,6 +78,8 @@ If no user matches and the application allows sign-up with the provider, Casdoor
 - If another user of the organization already has the email address, the sign-up fails with `Email already exists`. If another user has the phone number with the same country code, it fails with `Phone already exists`. Casdoor doesn't create a second user with the same email address or phone number. Only the **Binding rule** decides whether the sign-in belongs to the existing user.
 - The email address of the new user is verified if the provider reports it as verified. The `email_verified` claim of the tokens that Casdoor issues therefore follows the provider.
 
+To make users who sign in through the provider verify a phone number or an email address before your application receives a code, see [Require a verified phone or email](/docs/application/providers#required-contact).
+
 ## Map additional user fields {#user-field-mapping}
 
 Casdoor reads the username, the email address, and the avatar from the provider. To fill in more fields, such as the phone number or the job title, map the claims of the provider to user fields. See [Map OAuth claims to user fields](/docs/provider/oauth/user-mapping).
