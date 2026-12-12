@@ -15,9 +15,9 @@ Casdoor is the transmitter. Each **SSF stream** sends the events of one applicat
 |---|---|
 | CAEP `session-revoked` | A user revokes an application under **AI apps** or **Consents**, an administrator revokes it under [AI connections](/docs/agent/ai-connections), or an administrator disables the [agent](/docs/agent/overview) of the application or sets an expire time that has passed. |
 | CAEP `credential-change` | A user's password changes. |
-| RISC `account-disabled` | A user is forbidden to sign in. |
-| RISC `account-enabled` | A forbidden user may sign in again. |
-| RISC `account-purged` | A user is deleted. |
+| RISC `account-disabled` | A user is forbidden to sign in, or is [soft-deleted](/docs/organization/overview#soft-deletion). |
+| RISC `account-enabled` | A forbidden user may sign in again, or a soft-deleted user is restored. |
+| RISC `account-purged` | A user is removed from the database for good. |
 
 The subject of an event names the user by `iss` and `sub` (the user's ID), and the application by its client ID when the event is about one application.
 

@@ -248,6 +248,8 @@ Use `prompt=none` to check, for example from a hidden iframe, whether the user i
 | `access_denied` | The sign-in failed for another reason. `error_description` says why |
 | `server_error` | The request to Casdoor failed |
 
+When the user signs in with an identity provider such as Google, Microsoft, Okta, Auth0, another Casdoor or a custom OAuth provider, Casdoor passes `prompt` and `max_age` on to that provider where the provider supports them. The provider may still sign the user in with its own session. If its ID token has an `auth_time`, Casdoor uses that time in its own `auth_time` claim, so the claim shows when the user last entered credentials at the provider and not when Casdoor received the sign-in. Providers that send no `auth_time`, such as GitHub, can't prove a fresh sign-in; to require one, use [step-up MFA](/docs/user/step-up-mfa).
+
 ### Suggest the account with login_hint {#login-hint}
 
 Add `login_hint=<username or email>` to the authorization URL when your application already knows who signs in. Casdoor fills in the username on its sign-in page, and passes the hint on to the identity provider that the user picks:

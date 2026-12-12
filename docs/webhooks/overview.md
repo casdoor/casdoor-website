@@ -37,6 +37,15 @@ Standard CRUD operations (`add-*`, `update-*`, `delete-*`) are available for all
 
 **User Management:** `add-user-keys`, `remove-user-from-group`, `upload-users`, `check-user-password`, `set-password`, `reset-email-or-phone`, `verify-identification`
 
+**User Lifecycle:** Casdoor sends these events after the change is saved, whichever way it was made (the admin console, the API, SCIM, MCP, a syncer, or the user deleting their own account). The payload object is the user, with the same `id` in every event:
+
+- `forbid-user`, `unforbid-user` - The user is forbidden to sign in, or may sign in again
+- `soft-delete-user` - The user is [soft-deleted](/docs/organization/overview#soft-deletion), `isDeleted` is `true` and the user can still be restored
+- `restore-user` - A soft-deleted user is restored, `isDeleted` is `false` again
+- `purge-user` - The user is removed from the database for good; a new user with the same name gets a new `id`
+
+`delete-user` records the call to `POST /api/delete-user` with the object that the caller sent, so it does not tell a soft deletion from a permanent one. Use `soft-delete-user` and `purge-user` for that.
+
 **Bulk Operations:** `upload-groups`, `upload-roles`, `upload-permissions`, `upload-resource`
 
 **Order Processing:** `place-order`, `cancel-order`, `pay-order`
