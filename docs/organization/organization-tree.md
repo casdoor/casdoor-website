@@ -19,6 +19,7 @@ A group is a collection of users of an organization. Groups form a tree, with th
 | `type` | `Physical` or `Virtual`. A user can be in one physical group only and in any number of virtual groups |
 | `parentGroup` | Parent of the group. The parent of a top-level group is the organization |
 | `properties` | Key-value map for your own metadata |
+| `radiusReplyAttributes` | Attributes that the built-in RADIUS server adds to the `Access-Accept` of the group's members, e.g. Juniper-Local-User-Name. See [Reply attributes](/docs/radius/overview#reply-attributes) |
 
 ## Manage groups {#managing-groups}
 
@@ -56,3 +57,4 @@ curl "https://door.casdoor.com/api/get-group?id=<organization>/<group>&withUsers
 - [Users](/docs/user/overview)
 - [Roles](/docs/user/roles)
 - [Permissions](/docs/permission/overview)
+- [RADIUS](/docs/radius/overview)
