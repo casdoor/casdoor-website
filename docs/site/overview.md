@@ -70,7 +70,7 @@ Headers with these names sent by the client are removed, so the backend can trus
 
 ## Using your own reverse proxy (forward auth)
 
-If Traefik, Caddy or Nginx already sits in front of your app, keep it and let it ask Casdoor whether each request may pass, instead of routing the traffic through the site proxy. Casdoor answers at `/api/forward-auth`:
+If Traefik, Caddy, Nginx or Envoy already sits in front of your app, keep it and let it ask Casdoor whether each request may pass, instead of routing the traffic through the site proxy. Casdoor answers at `/api/forward-auth`:
 
 - `200` with the `X-Forwarded-User`, `X-Forwarded-Email` and `X-Forwarded-Groups` headers when the user is signed in and allowed, copy them to the request sent to the app.
 - A redirect to the Casdoor login page when the user isn't signed in (`401` with a `Location` header for Nginx).
@@ -83,7 +83,7 @@ Set up a site for it first:
 1. Add a site whose **Domain** is the app's domain, e.g. `app.example.com`, and set **Casdoor app**. **Host** and **Port** can stay empty, since the traffic doesn't go through Casdoor.
 2. Add `https://app.example.com/caswaf-handler` to the **Redirect URLs** of that application. After signing in, the user comes back to this path, the proxy passes it to Casdoor like any other request, and Casdoor sets the session cookie on the app's domain.
 
-Casdoor finds the site by the `X-Forwarded-Host` header (or `X-Original-URL` for Nginx), so the proxy must send the original host, scheme and URI.
+Casdoor finds the site by the `X-Forwarded-Host` header (or `X-Original-URL` for Nginx, or the `Host` of the auth request for Envoy), so the proxy must send the original host, scheme and URI.
 
 ### Traefik
 
@@ -157,6 +157,39 @@ server {
     }
 }
 ```
+
+### Envoy Gateway
+
+Envoy's `ext_authz` keeps the original `Host` on the auth request and appends the original path to the configured `path`, e.g. `/api/forward-auth/dashboard`, so Casdoor reads both from the request itself. Only the headers listed in `headersToExtAuth` are passed to Casdoor: the session cookie, and `x-forwarded-proto` so that the login redirects back to `https`.
+
+```yaml
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: casdoor-auth
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: app
+  extAuth:
+    headersToExtAuth:
+      - cookie
+      - user-agent
+      - x-forwarded-for
+      - x-forwarded-proto
+    http:
+      backendRefs:
+        - name: casdoor
+          port: 8000
+      path: /api/forward-auth
+      headersToBackend:
+        - x-forwarded-user
+        - x-forwarded-email
+        - x-forwarded-groups
+```
+
+Envoy returns Casdoor's redirects and its responses to the `/caswaf-handler` callback to the browser as they are, so no extra route is needed for the callback.
 
 As with the site proxy, the app must only be reachable through the reverse proxy, otherwise anyone can set the `X-Forwarded-*` headers themselves.
 

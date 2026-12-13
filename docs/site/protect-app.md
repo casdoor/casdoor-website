@@ -1,7 +1,7 @@
 ---
 title: Add login to an app without OIDC
 description: Put Casdoor in front of an app that has no login or no OIDC support, and pass the signed-in user to it.
-keywords: [forward auth, auth proxy, reverse proxy, trusted header, Grafana, Traefik, Caddy, Nginx]
+keywords: [forward auth, auth proxy, reverse proxy, trusted header, Grafana, Traefik, Caddy, Nginx, Envoy]
 authors: [hsluoyz]
 ---
 
@@ -12,7 +12,7 @@ This guide protects Grafana at `grafana.example.com` as an example. Grafana runs
 There are two ways to put Casdoor in front:
 
 - **Casdoor's site proxy**: Casdoor receives the traffic on ports 80 and 443 and forwards it to the app. Use it when nothing else is in front of the app.
-- **Forward auth**: Traefik, Caddy or Nginx keeps receiving the traffic and asks Casdoor about each request. Use it when you already run one of them.
+- **Forward auth**: Traefik, Caddy, Nginx or Envoy keeps receiving the traffic and asks Casdoor about each request. Use it when you already run one of them.
 
 ## 1. Create the application
 
