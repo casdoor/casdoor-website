@@ -236,7 +236,7 @@ By default, a user who already has a Casdoor session can be signed in without en
 | `max_age=<seconds>` | The user must enter credentials again if they last entered them more than `<seconds>` seconds ago, or if Casdoor doesn't know when they did |
 | `prompt=none` | Casdoor shows no page. It signs the user in with the existing session, or sends an error back to the redirect URL |
 
-`prompt` takes a space-separated list of values. When the existing session doesn't satisfy `prompt=login` or `max_age`, a sign-in with that session fails with `login_required` and the message `Please sign in again`. The time at which the user entered credentials is in the `auth_time` claim of the ID token.
+`prompt` takes a space-separated list of values. When the existing session doesn't satisfy `prompt=login` or `max_age`, a sign-in with that session fails with `login_required` and the message `Please sign in again`. The time at which the user entered credentials is in the `auth_time` claim of the ID token, and how they entered them is in its [`amr` claim](#amr).
 
 Use `prompt=none` to check, for example from a hidden iframe, whether the user is still signed in. Casdoor then skips the automatic redirect to a single provider, and answers in the same way as a successful response would go, with `state` and `iss`, and with one of these errors:
 
@@ -316,10 +316,32 @@ The ID token carries these claims of the OpenID Connect specification:
 | Claim | When it's present |
 |---|---|
 | `auth_time` | When Casdoor knows the time at which the user last entered credentials |
+| `amr` | When Casdoor knows how the user entered those credentials, see [Authentication methods](#amr) |
 | `at_hash` | When the ID token comes with an access token, and in the ID token of the authorization code grant |
 | `c_hash` | When the ID token comes with an authorization code |
 
 `at_hash` and `c_hash` use SHA-256, or SHA-384 or SHA-512 when the **Token signing method** of the application ends in `384` or `512`. Verify them as the [OpenID Connect specification](https://openid.net/specs/openid-connect-core-1_0.html#HybridIDToken) describes.
+
+### Authentication methods {#amr}
+
+The `amr` claim of the ID token and the access token lists the methods the user authenticated with, using the values of [RFC 8176](https://www.rfc-editor.org/rfc/rfc8176) where one exists. Casdoor records each method on the server when the credential is checked, not from what the sign-in page reports:
+
+| Sign-in | `amr` |
+|---|---|
+| Password, including LDAP | `["pwd"]` |
+| Verification code sent by SMS | `["sms", "otp"]` |
+| Verification code sent by email | `["email", "otp"]` |
+| Magic link | `["email"]` |
+| Face ID | `["face"]` |
+| WebAuthn or passkey | `["hwk"]`, and `["hwk", "mfa"]` when the authenticator verified the user with a PIN or biometrics |
+| Certificate (UKey) | `["hwk"]` |
+| Trusted device | `["swk"]` |
+| Identity provider, such as Google or SAML | `["fed"]` |
+| Kerberos | `["wia"]` |
+
+When the sign-in also passes MFA, `mfa` and the values of the MFA method are added: `["mfa", "otp"]` for TOTP and RADIUS, `["mfa", "sms", "otp"]`, `["mfa", "email", "otp"]`, `["mfa", "mca"]` for push notifications, or `["mfa", "recovery"]` for a recovery code. A password sign-in with TOTP gives `["pwd", "mfa", "otp"]`.
+
+A sign-in with an existing Casdoor session, and a token obtained with a refresh token, keep the `amr` and `auth_time` of the sign-in in which the user entered credentials. Token attributes of the application can't replace these two claims. To be sure the user authenticated recently, or with a certain method, check `auth_time` and `amr` in your application and send the user back with `prompt=login` or `max_age` when they don't meet your requirements.
 
 ## Response modes {#response-modes}
 

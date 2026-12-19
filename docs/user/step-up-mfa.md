@@ -116,7 +116,7 @@ The proof token is a JWT signed with the application's **Token cert**, with the 
 | `sub` | The user's ID, the same as in the ID token |
 | `owner`, `name` | The user's organization and name |
 | `aud` | The application's client ID |
-| `amr` | `["mfa", "otp"]` for TOTP and RADIUS, `["mfa", "sms", "otp"]`, `["mfa", "email", "otp"]`, or `["mfa", "recovery"]` |
+| `amr` | `["mfa", "otp"]` for TOTP and RADIUS, `["mfa", "sms", "otp"]`, `["mfa", "email", "otp"]`, `["mfa", "mca"]` for push notifications, or `["mfa", "recovery"]` |
 | `auth_time` | The time of this check |
 | `mfa_type` | The method used |
 | `action` | The `action` of the request, if any |

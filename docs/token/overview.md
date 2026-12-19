@@ -205,4 +205,4 @@ With JWT-Custom format, define custom attributes and their data types. Each attr
 - **Array**: The attribute value will always be returned as an array, even if it contains a single element. This ensures compatibility with OIDC clients that expect array types for fields like roles, groups, or permissions.
 - **String**: The attribute value will be returned as a single string (the first element if multiple values exist).
 
-Empty attributes are automatically omitted from the token to keep the payload clean. When configuring attributes for roles, groups, or permissions, using the Array type is recommended for better OIDC compliance and compatibility with systems like Rancher and Keycloak.
+Empty attributes are automatically omitted from the token to keep the payload clean. An attribute named `auth_time` or `amr` is ignored: these claims always say when and how the user [authenticated](/docs/how-to-connect/oauth#amr). When configuring attributes for roles, groups, or permissions, using the Array type is recommended for better OIDC compliance and compatibility with systems like Rancher and Keycloak.
