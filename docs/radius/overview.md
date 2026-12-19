@@ -19,6 +19,8 @@ radiusSecret = "secret"
 
 Then start Casdoor; the RADIUS server will listen on the configured UDP port. Authentication and accounting requests both arrive on this port: Casdoor doesn't open a separate accounting port such as 1813, so point the accounting server of your clients at `radiusServerPort` too.
 
+By default the RADIUS server listens on all interfaces. To listen on one address only, write it as `host:port`, e.g. `radiusServerPort = 127.0.0.1:1812`. If you don't use RADIUS, set `radiusServerPort` to empty or `0` and Casdoor won't open the UDP port at all.
+
 `radiusSecret` is the shared secret for RADIUS clients that don't have their own. See [RADIUS clients](#radius-clients).
 
 `radiusDefaultOrganization` is the organization that Casdoor uses when a request doesn't name one. If it's empty, Casdoor uses `built-in`.
