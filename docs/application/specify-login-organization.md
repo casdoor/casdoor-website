@@ -58,9 +58,11 @@ This only applies to the Casdoor sign-in page of `app-built-in`. A sign-in for a
 
 ## Return to the same organization {#automatic-redirect-after-session-expiry}
 
-When a user submits the sign-in form, the browser stores the organization of the form in `localStorage` as `lastLoginOrg`, whether the sign-in succeeds or not. Visiting a sign-in page such as `/login/my-org` without submitting the form doesn't store anything.
+When a user signs in successfully with the sign-in form, including the sign-in page of an OAuth authorization request, the browser stores the organization of the form in `localStorage` as `lastLoginOrg`. A failed attempt, or visiting a sign-in page such as `/login/my-org` without signing in, doesn't change it.
 
 When a user who isn't signed in opens a page of the Casdoor admin console, for example after the session expired, Casdoor sends the user to `/login/<lastLoginOrg>`. If the browser hasn't stored an organization, or the stored organization is `built-in`, Casdoor sends the user to `/login`, where the user chooses the organization if the mode is `Input` or `Select`.
+
+The stored organization belongs to the browser, not to a user. For example, after an administrator tests an application's sign-in with a user of `my-org`, opening the console sends the administrator to `/login/my-org`, where `built-in/admin` can't sign in. On a sign-in page reached this way, **Sign in to another organization** clears `lastLoginOrg` and opens `/login`, and after signing in there the user goes to the console page they opened.
 
 ## See also
 
