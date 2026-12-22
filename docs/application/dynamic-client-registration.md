@@ -48,7 +48,7 @@ Turn DCR on only for organizations that need it. Many setups work with applicati
 
 ## Find the registration endpoint {#registration-endpoint}
 
-The registration endpoint is `/api/oauth/register`. It takes an optional `organization` query parameter, the organization in which Casdoor creates the client. The default is `built-in`.
+The registration endpoint is `/api/oauth/register`. It takes an optional `organization` query parameter, the organization in which Casdoor creates the client. The default is the organization set by `dcrDefaultOrganization` in `conf/app.conf`, or `built-in` when it isn't set.
 
 The discovery document advertises the endpoint when **Enable dynamic client registration** is on for the organization that clients register in, and leaves `registration_endpoint` out otherwise, so that clients ask for a client ID instead of failing to register. Request it:
 
@@ -68,7 +68,17 @@ Read the value of `registration_endpoint`:
 }
 ```
 
-The global discovery document has no `organization` parameter, so clients register in `built-in`. Two other discovery documents return `https://your-casdoor.com/api/oauth/register?organization=<organization>`, so that a client registers in that organization:
+The global discovery document has no `organization` parameter, so clients register in `built-in`.
+
+If your clients and their users live in another organization and you keep DCR off in `built-in`, set that organization in `conf/app.conf`:
+
+```ini
+dcrDefaultOrganization = acme
+```
+
+The global discovery documents, `/.well-known/openid-configuration` and `/.well-known/oauth-authorization-server`, then return `registration_endpoint`, `authorization_endpoint` and `client_id_metadata_document_supported` for `acme`, and a registration without the `organization` parameter goes to `acme`. The issuer and the JWKS stay the global ones, so the tokens of existing applications don't change. This helps MCP clients that start from the global issuer named in the protected resource metadata of an MCP server: they can only find the registration endpoint in the global discovery document.
+
+Two other discovery documents return `https://your-casdoor.com/api/oauth/register?organization=<organization>`, so that a client registers in that organization:
 
 - The discovery document of an application, `/.well-known/<application>/openid-configuration`, with the organization of the application.
 - The discovery document of an organization that has **Use organization issuer** turned on, `/.well-known/oauth-authorization-server/orgs/<organization>` or `/.well-known/openid-configuration/orgs/<organization>`. Its issuer is `https://your-casdoor.com/orgs/<organization>`. The [MCP gateway](/docs/how-to-connect/mcp/gateway) names this issuer as the authorization server of the MCP servers of the organization.
