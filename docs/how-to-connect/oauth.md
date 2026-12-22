@@ -236,7 +236,7 @@ By default, a user who already has a Casdoor session can be signed in without en
 | `max_age=<seconds>` | The user must enter credentials again if they last entered them more than `<seconds>` seconds ago, or if Casdoor doesn't know when they did |
 | `prompt=none` | Casdoor shows no page. It signs the user in with the existing session, or sends an error back to the redirect URL |
 
-`prompt` takes a space-separated list of values. When the existing session doesn't satisfy `prompt=login` or `max_age`, a sign-in with that session fails with `login_required` and the message `Please sign in again`. The time at which the user entered credentials is in the `auth_time` claim of the ID token, and how they entered them is in its [`amr` claim](#amr).
+`prompt` takes a space-separated list of values. When the existing session doesn't satisfy `prompt=login` or `max_age`, a sign-in with that session fails with `login_required` and the message `Please sign in again`. The time at which the user entered credentials is in the `auth_time` claim of the ID token, and how they entered them is in its [`amr` claim](/docs/how-to-connect/oauth#amr).
 
 Use `prompt=none` to check, for example from a hidden iframe, whether the user is still signed in. Casdoor then skips the automatic redirect to a single provider, and answers in the same way as a successful response would go, with `state` and `iss`, and with one of these errors:
 
@@ -316,7 +316,7 @@ The ID token carries these claims of the OpenID Connect specification:
 | Claim | When it's present |
 |---|---|
 | `auth_time` | When Casdoor knows the time at which the user last entered credentials |
-| `amr` | When Casdoor knows how the user entered those credentials, see [Authentication methods](#amr) |
+| `amr` | When Casdoor knows how the user entered those credentials, see [Authentication methods](/docs/how-to-connect/oauth#amr) |
 | `at_hash` | When the ID token comes with an access token, and in the ID token of the authorization code grant |
 | `c_hash` | When the ID token comes with an authorization code |
 
