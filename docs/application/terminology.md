@@ -151,7 +151,7 @@ Each OAuth and SAML provider in the **Providers** table has the following settin
 | **Theme** | Use the organization theme or define a custom theme for this application: the style (Default, Dark, Document, or Blossom), the primary color, the border radius, and **Is compact**. See [Customize the theme](/docs/organization/customize-theme). |
 | **Enable custom scripts** | Render the custom HTML of this application as it is, so that `<script>` elements run. Only a global admin can turn it on. See [Custom HTML and scripts](/docs/application/terminology#custom-html). |
 | **Header HTML** | Custom HTML injected into the page `<head>` of the sign-in and sign-up pages. |
-| **Footer HTML** | Custom HTML rendered below the sign-in and sign-up forms. The footer of the Casdoor admin console shows the **Footer HTML** of the default application of the signed-in user's organization, in place of "Powered by Casdoor". |
+| **Footer HTML** | Custom HTML rendered below the sign-in and sign-up forms. The footer of the Casdoor admin console shows the **Footer HTML** of the default application of the signed-in user's organization, in place of "Powered by Casdoor". Needs the commercial or enterprise edition: without a license, the sign-in, sign-up, and other entry pages and the admin console show "Powered by Casdoor", and a new or changed **Footer HTML** is refused when saved. An application that already has one can still be saved with it unchanged. See [pricing](https://www.casdoor.com/pricing/self-hosted). |
 
 ### Custom HTML and scripts {#custom-html}
 
