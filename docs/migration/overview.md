@@ -36,7 +36,7 @@ What an action can't import, such as the factors of a system that doesn't export
 
 You need an admin account of the organization that the users go to. The organization can't be `built-in`, because every user of `built-in` is a global admin.
 
-1. In the Casdoor admin console, go to **Identity** > **Marketplace** and install the migration action of the source, such as **Keycloak Migration**, into the organization.
+1. In the Casdoor admin console, go to **Identity** > **Marketplace** and install the migration action of the source, such as **Keycloak Migration**. Install it into that organization or into `built-in`: an import action installed in `built-in` can be used by every organization.
 1. Go to **Admin** > **Migrations** and click **Add**.
 1. Choose the **Organization**, enter a **Name**, and choose the installed action as the **Action**.
 1. Fill in what the action needs: the **Host**, **Client ID** and **Client secret** of an API of the other system, the **Metadata**, or the export **Files**. The guide of each source lists them.

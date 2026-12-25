@@ -74,7 +74,7 @@ Don't use **Partial export** in the Keycloak admin console. It has no users and 
 
 1. In the Casdoor admin console, go to **Identity** > **Marketplace**.
 1. Search for **Keycloak Migration** and click **Install**.
-1. Choose the organization that the realm goes to, and click **Install**.
+1. Click **Install**. The action goes into the organization you are in, usually `built-in` for the admin of the instance: an import action installed in `built-in` can be used by every organization, so it doesn't have to be in the organization that the realm goes to.
 
 ## Create the migration
 

@@ -56,7 +56,7 @@ Users sign in with their email and password as before, because Casdoor accepts t
 
 1. In the Casdoor admin console, go to **Identity** > **Marketplace**.
 1. Search for **Auth0 Migration** and click **Install**.
-1. Choose the organization that the tenant goes to, and click **Install**.
+1. Click **Install**. The action goes into the organization you are in, usually `built-in` for the admin of the instance: an import action installed in `built-in` can be used by every organization, so it doesn't have to be in the organization that the tenant goes to.
 
 ## Create the migration
 
@@ -65,7 +65,7 @@ Users sign in with their email and password as before, because Casdoor accepts t
 
    | Field | Value |
    |---|---|
-   | **Organization** | The organization that you installed the action into. |
+   | **Organization** | The organization that the tenant goes to. Create it first if you only have `built-in`. |
    | **Name** | A name, such as `auth0`. |
    | **Action** | **Auth0 Migration**. |
    | **Host** | The domain of the tenant, such as `your-tenant.us.auth0.com`. Use the tenant's own domain, not a custom domain. |

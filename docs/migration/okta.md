@@ -63,7 +63,7 @@ The token acts with the permissions of the admin who created it. To import the c
 
 1. In the Casdoor admin console, go to **Identity** > **Marketplace**.
 1. Search for **Okta Migration** and click **Install**.
-1. Choose the organization that the Okta org goes to, and click **Install**.
+1. Click **Install**. The action goes into the organization you are in, usually `built-in` for the admin of the instance: an import action installed in `built-in` can be used by every organization, so it doesn't have to be in the organization that the Okta org goes to.
 
 ## Create the migration
 
@@ -72,7 +72,7 @@ The token acts with the permissions of the admin who created it. To import the c
 
    | Field | Value |
    |---|---|
-   | **Organization** | The organization that you installed the action into. |
+   | **Organization** | The organization that the Okta org goes to. Create it first if you only have `built-in`. |
    | **Name** | A name, such as `okta`. |
    | **Action** | **Okta Migration**. |
    | **Host** | The domain of the Okta org, such as `your-org.okta.com`. |
