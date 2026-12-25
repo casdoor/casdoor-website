@@ -73,7 +73,7 @@ When the CAS client validates a ticket, Casdoor applies these rules:
 - `/proxy` issues a proxy ticket only for a `targetService` that is in **Redirect URLs**. Otherwise, it answers `UNAUTHORIZED_SERVICE`.
 
 :::caution
-Casdoor keeps tickets in memory. If you run several replicas of Casdoor, route the validation request to the replica that issued the ticket, for example with sticky sessions, or the validation fails.
+Casdoor keeps tickets in memory. If you run several replicas of Casdoor, route the validation request to the replica that issued the ticket, for example with sticky sessions, or the validation fails. With the Enterprise edition, turn on [cluster mode](/docs/deployment/cluster) instead: the replicas then keep the tickets in Redis and any of them can validate a ticket.
 :::
 
 ## Configure the Java CAS client

@@ -58,6 +58,7 @@ module.exports = {
         "deployment/nginx",
         "deployment/k8s",
         "deployment/kubernetes-operator",
+        "deployment/cluster",
         "deployment/data-initialization",
         "deployment/terraform",
         "deployment/deploy-cdn",
