@@ -53,7 +53,7 @@ These fields define what the permission controls.
 | Field | Description |
 |---|---|
 | **Resource type** | `Application`, `TreeNode`, `Custom`, or `API`. With `Application`, Casdoor itself uses the permission to decide who may sign in to the applications in **Resources**. See [Restrict who can sign in to an application](#restrict-who-can-sign-in-to-an-application) |
-| **Resources** | What you protect. With `Application`, select applications, or **All** (`*`) for every application. With `API`, select paths of the Casdoor API. With `Custom`, enter any strings, such as URLs (`/api/users`), file names (`document.pdf`), or identifiers (`project:123`). These aren't the files on the **Resources** page of Casdoor |
+| **Resources** | What you protect. With `Application`, select applications, or **All** (`*`) for every application. With `API`, select paths of the Casdoor API, optionally with query parameters that limit the path to one object, such as `batch-enforce?modelId=example-org/example-model` (see [credentials that can only evaluate one model](/docs/permission/exposed-casbin-apis#model-scoped-credentials)). With `Custom`, enter any strings, such as URLs (`/api/users`), file names (`document.pdf`), or identifiers (`project:123`). These aren't the files on the **Resources** page of Casdoor |
 | **Actions** | Any strings that name what users do, such as HTTP methods (`GET`, `POST`), operations (`read`, `write`), or your own verbs (`approve`, `publish`) |
 
 Casdoor creates a rule for every combination of resource and action.

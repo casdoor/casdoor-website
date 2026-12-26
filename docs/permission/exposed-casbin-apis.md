@@ -18,6 +18,22 @@ A typical flow:
 1. Your backend reads the user ID from the token.
 1. Your backend calls the Casbin API with the credentials of the application, and with a request body in the format of the model of the permission, typically `[sub, obj, act]`.
 
+### Credentials that can only evaluate one model {#model-scoped-credentials}
+
+The client ID and client secret of an application make the caller an administrator of the organization. To give a backend credentials that can evaluate requests against one model and nothing else:
+
+1. Create a user in the organization with **Is admin** off.
+1. Create a [permission](/docs/permission/permission-configuration) with **Resource type** `API`, the user in **Sub users**, **Actions** `POST`, and in **Resources** `batch-enforce?modelId=<organization>/<model-name>`, `enforce?modelId=<organization>/<model-name>`, or both. The model of this permission is the one that checks API access, typically `r.sub == p.sub && r.obj == p.obj && r.act == p.act`, not the model being evaluated.
+1. On the [Keys](/docs/key/overview) page, create a key of type `User` for the user, and pass it as `accessKey` and `accessSecret` in the query.
+
+```bash
+curl --location --request POST 'http://localhost:8000/api/batch-enforce?modelId=example-org/example-model&accessKey=<access-key>&accessSecret=<access-secret>' \
+--header 'Content-Type: application/json' \
+--data-raw '[["example-org/alice", "data1", "read"]]'
+```
+
+A resource with query parameters matches only a request that carries every one of them with the same value. The user can't evaluate another model, can't use `owner`, `permissionId`, or `enforcerId` instead, and can't change policies, models, users, or anything else. A resource without query parameters, such as `batch-enforce`, covers every model of the organization. To rotate the credentials, create a new key and deactivate the old one.
+
 ## Enforce
 
 `POST /api/enforce` checks one request. Send exactly one of the following query parameters:
