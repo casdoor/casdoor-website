@@ -50,6 +50,17 @@ const CUSTOMERS = [
   {name: "Apache APISIX", logo: "apisix-mark.png"},
   {name: "Apache DolphinScheduler", logo: "si-apachedolphinscheduler.svg"},
   {name: "Apache Pulsar", logo: "si-apachepulsar.svg"},
+  {name: "NCS", logo: "ncs.png"},
+  {name: "Netlife", logo: "netlife.png"},
+  {name: "Retelit", logo: "retelit.png"},
+  {name: "KrispCall", logo: "krispcall.png"},
+  {name: "QUODD", logo: "quodd.png"},
+  {name: "SAYNA", logo: "sayna.png"},
+  {name: "NuFlights", logo: "nuflights.png"},
+  {name: "Ankara Dil", logo: "ankaradil.png"},
+  {name: "Uganda AIDS Commission", logo: "uac.png"},
+  {name: "Graphcore", logo: "graphcore.svg"},
+  {name: "MIFX", logo: "mifx.png"},
 ];
 
 const NEWS = [
