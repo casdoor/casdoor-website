@@ -121,10 +121,12 @@ module.exports = {
           items: [
             "how-to-connect/saml/overview",
             "how-to-connect/saml/aws",
+            "how-to-connect/saml/aws-iam-identity-center",
             "how-to-connect/saml/keycloak",
             "how-to-connect/saml/google-workspace",
             "how-to-connect/saml/appgate",
             "how-to-connect/saml/tencent-cloud",
+            "how-to-connect/saml/jfrog",
           ],
         },
         {
