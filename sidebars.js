@@ -200,6 +200,7 @@ module.exports = {
         "application/tags",
         "application/invitation-code",
         "application/shared-application",
+        "application/portal",
       ],
     },
     {
