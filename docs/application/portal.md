@@ -37,6 +37,7 @@ The workbench portal needs the commercial edition or higher. See [pricing](https
 | **Recommended apps** | The favorites of the users who haven't pinned their own. |
 | **Group order** | The groups listed here come first, in this order. The other groups follow. |
 | **Links** | Sites that are not Casdoor applications. **Visible to groups** empty shows the link to everyone. |
+| **Translations** | The portal's own texts in other UI languages. A title, notice, group, or app or link name or description that matches **Original text** exactly is shown as **Translation** to the users whose UI is in **Language**. The others see the original. |
 
 The **Usage statistics** at the bottom of the tab count the apps opened from the portal in the last 30 days.
 
