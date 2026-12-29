@@ -757,6 +757,7 @@ module.exports = {
             },
             "integration/java/Confluence",
             "integration/java/RuoYi",
+            "integration/java/apache-pulsar",
             "integration/java/Pulsar-manager",
             "integration/java/shenyu",
             "integration/java/ShardingSphere",
