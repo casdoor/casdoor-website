@@ -13,13 +13,15 @@ This guide explains how to let people use your application before they register.
 #### Learning outcomes
 
 - Allow guest sign-in for an application.
+- Let visitors continue as a guest from the sign-in page.
 - Create a guest user through the token endpoint.
+- Limit how many guests can be created.
 - Upgrade a guest to a regular user.
 
 #### What you need
 
 - An [application](/docs/application/overview) in an organization other than `built-in`. Guest authentication isn't available in the `built-in` organization.
-- The client ID and client secret of the application
+- The client ID of the application, and its client secret if you create guests from your backend
 
 ---
 
@@ -27,8 +29,12 @@ This guide explains how to let people use your application before they register.
 
 1. In the Casdoor admin console, open the edit page of the application and go to the **Authentication** tab.
 1. Turn on **Enable signup**. Casdoor creates a user for each guest, so sign-up must be allowed.
-1. Turn on **Enable guest signin**. Without it, the token endpoint answers guest requests with `invalid_grant`.
+1. Turn on **Enable guest signin**. Without it, the sign-in page has no guest button and the token endpoint answers guest requests with `invalid_grant`.
 1. Save the application.
+
+## Continue as a guest from the sign-in page {#continue-as-guest}
+
+When guest sign-in is on, the sign-in page of the application shows a **Continue as guest** button under the sign-in button. A visitor who clicks it gets a new guest user and is signed in like any other user: Casdoor starts a session and, in an OAuth flow, redirects back to your `redirect_uri` with an authorization code. Your application exchanges the code as usual, so a single-page app or a mobile app can offer guest access without a client secret.
 
 ## Create a guest user {#creating-a-guest-user}
 
@@ -62,6 +68,8 @@ The code `guest-user` is an extension of Casdoor. Casdoor creates a guest user i
 }
 ```
 
+The client secret is optional. Without it, the request is counted against the guest limit of the caller's IP address, like the **Continue as guest** button. With a valid client secret, Casdoor treats the request as coming from your backend, which usually creates guests for all its visitors from one address, so only the daily limit applies. A wrong client secret is rejected with `invalid_client`.
+
 The new user has the following properties:
 
 | Property | Value |
@@ -69,8 +77,30 @@ The new user has the following properties:
 | Username | `guest_<uuid>` |
 | Password | Random |
 | Tag | `guest-user` |
+| Register type | `Guest Signup` |
+| Created IP | The IP address of the request |
 
 A guest can't sign in on the sign-in page until the guest is upgraded.
+
+## Limit guest accounts {#limits}
+
+Anyone who knows the client ID of an application could otherwise create guests without end. Two settings on the **Authentication** tab of the application, shown when guest sign-in is on, limit them:
+
+| Setting | Meaning | Default |
+|---|---|---|
+| **Guest signin IP limit** | The most guests one IP address can create in an hour, from the sign-in page or from the token endpoint without the client secret | Empty means 10, `-1` means no limit |
+| **Guest signin daily limit** | The most guests the application can create in 24 hours, from any source | Empty or `0` means no limit |
+
+Guests that were upgraded to regular users still count toward the limits of the hour or day they were created in.
+
+When a limit is reached, the sign-in page shows the reason and the API answers with the error code `guest-limit`. The token endpoint answers with:
+
+```json
+{
+    "error": "temporarily_unavailable",
+    "error_description": "Too many guest accounts were created from your network, please try again later or sign up"
+}
+```
 
 ## Upgrade a guest to a regular user {#upgrading-to-a-normal-user}
 
