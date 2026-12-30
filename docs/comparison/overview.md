@@ -23,7 +23,7 @@ The table describes each project as of 2026. Products change quickly; check the 
 | | Casdoor | Keycloak | Authentik | Auth0 | Logto |
 |---|---|---|---|---|---|
 | Backend language | Go | Java (Quarkus) | Python and Go | Closed source | TypeScript (Node.js) |
-| License | Apache-2.0 | Apache-2.0 | MIT core, paid enterprise features | Proprietary SaaS | MPL-2.0 |
+| License | Apache-2.0 core, paid commercial and enterprise features | Apache-2.0 | MIT core, paid enterprise features | Proprietary SaaS | MPL-2.0 |
 | Self-hosting | Yes | Yes | Yes | No (private cloud on enterprise plans) | Yes |
 | Databases | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, TiDB, CockroachDB | PostgreSQL, MySQL, MariaDB, SQL Server, Oracle | PostgreSQL | Managed | PostgreSQL |
 | OAuth 2.0 / OIDC | Yes | Yes | Yes | Yes | Yes |

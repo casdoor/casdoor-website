@@ -12,7 +12,7 @@ This page compares the four most common self-hosted, open-source identity provid
 | | Casdoor | Keycloak | ZITADEL | authentik |
 |---|---|---|---|---|
 | Language | Go, React UI | Java (Quarkus) | Go, TypeScript login UI | Python and Go |
-| License | Apache-2.0 | Apache-2.0 | AGPL-3.0 | MIT core, enterprise features under a commercial license |
+| License | Apache-2.0 core, commercial and enterprise features under a commercial license | Apache-2.0 | AGPL-3.0 | MIT core, enterprise features under a commercial license |
 | Databases | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, TiDB, CockroachDB | PostgreSQL, MySQL, MariaDB, SQL Server, Oracle | PostgreSQL | PostgreSQL |
 | Multi-tenancy | [Organizations](/docs/organization/overview), each with its own users, applications, providers, and roles | Realms, plus Organizations inside a realm | Instances, and organizations inside an instance | Brands for separate branding; separate tenants are an alpha enterprise feature |
 

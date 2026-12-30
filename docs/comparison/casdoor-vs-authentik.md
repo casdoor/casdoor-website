@@ -13,7 +13,7 @@ Authentik and Casdoor are both popular choices for self-hosted single sign-on, f
 |---|---|---|
 | Backend | Go, single binary | Python (Django) server and worker, with Go outposts |
 | Database | MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, and others | PostgreSQL |
-| License | Apache-2.0 | MIT for the core; some features require the paid Enterprise edition |
+| License | Apache-2.0 for the core; commercial and enterprise features under a commercial license | MIT for the core; some features require the paid Enterprise edition |
 | Login modeling | Per-application sign-in and sign-up pages configured in the UI | Flows built from stages and policies |
 | OAuth 2.0, OIDC, SAML | Yes | Yes |
 | CAS | Built in | No |
@@ -53,7 +53,7 @@ Casdoor offers two routes to the same result. [Sites](/docs/site/overview) is a 
 
 ## Licensing
 
-Casdoor's repository is Apache-2.0 throughout.
+Casdoor's core is Apache-2.0. The features of the commercial and enterprise editions are in the `ee/` and `web/src/ee/` directories, under the [Casdoor Enterprise License](https://github.com/casdoor/casdoor/blob/master/ee/LICENSE), and need a license key in production. See [self-hosted pricing](https://www.casdoor.com/pricing/self-hosted).
 
 Authentik's core is MIT-licensed, and a set of features is reserved for the Enterprise edition. Check Authentik's current pricing page for the list, because it changes between releases.
 
@@ -65,7 +65,7 @@ Casdoor exposes its management API as an [MCP server](/docs/how-to-connect/mcp/o
 
 Choose **Authentik** if you want to design login logic as flows with policies, or you already rely on its proxy outposts.
 
-Choose **Casdoor** if you want a single small service, more built-in sign-in providers, a CAS server, a choice of databases, an Apache-2.0 license for every feature in the repository, or built-in MCP support.
+Choose **Casdoor** if you want a single small service, more built-in sign-in providers, a CAS server, a choice of databases, an Apache-2.0 core, or built-in MCP support.
 
 You can self-host Casdoor for free, or let us run it: [Casdoor Cloud](https://www.casdoor.com/pricing?utm_source=casdoor.ai&utm_medium=docs&utm_content=comparison) gives you a dedicated instance, priced per instance rather than per user.
 

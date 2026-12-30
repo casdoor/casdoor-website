@@ -6,7 +6,9 @@ keywords: [commercial support, enterprise support, SLA, procurement, migration, 
 authors: [hsluoyz]
 ---
 
-Casdoor is free and open source under Apache-2.0, and every feature, including enterprise SSO, SCIM, MFA and Casbin authorization, is in the open-source edition. Commercial support is a service, not a feature gate.
+Casdoor comes in three editions. The open-source edition is free under Apache-2.0. The commercial and enterprise editions add features whose code is in the `ee/` and `web/src/ee/` directories, under the [Casdoor Enterprise License](https://github.com/casdoor/casdoor/blob/master/ee/LICENSE), and they need a license key in production. Some features of the Apache-2.0 code also need a license key, such as replacing the "Powered by Casdoor" footer with your own [Footer HTML](/docs/application/terminology#ui-customization). See [self-hosted pricing](https://www.casdoor.com/pricing/self-hosted) for what each edition includes.
+
+A support contract is separate from the edition: it is a service, and it does not include an edition license. You can buy support for any edition, and an edition license without support.
 
 Casbin offers annual support contracts for self-hosted Casdoor and for [Casdoor Cloud](https://www.casdoor.com/pricing). They are for teams that need a support line, documents for a procurement or security review, or help with a migration or a high-availability rollout.
 
