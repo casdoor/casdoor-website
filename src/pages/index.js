@@ -61,6 +61,9 @@ const CUSTOMERS = [
   {name: "Uganda AIDS Commission", logo: "uac.png"},
   {name: "Graphcore", logo: "graphcore.svg"},
   {name: "MIFX", logo: "mifx.png"},
+  {name: "SAP", logo: "si-sap.svg"},
+  {name: "HashiCorp", logo: "si-hashicorp.svg"},
+  {name: "Hyundai Wia", logo: "wia.svg"},
 ];
 
 const NEWS = [
