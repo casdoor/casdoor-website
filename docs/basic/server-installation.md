@@ -184,21 +184,25 @@ In production mode, you build the frontend into static files and the backend ser
    yarn build
    ```
 
-1. In the repository root, build and run the backend.
+1. In the repository root, build and run the backend. The `-ldflags` flag writes the release tag into the binary.
 
    On Linux and macOS:
 
    ```bash
-   go build
+   version=$(git describe --tags --match 'v[0-9]*' --abbrev=0)
+   go build -ldflags "-X github.com/casdoor/casdoor/util.Version=$version"
    ./casdoor
    ```
 
-   On Windows:
+   On Windows (PowerShell):
 
-   ```bash
-   go build
-   casdoor.exe
+   ```powershell
+   $version = git describe --tags --match 'v[0-9]*' --abbrev=0
+   go build -ldflags "-X github.com/casdoor/casdoor/util.Version=$version"
+   .\casdoor.exe
    ```
+
+   Vulnerability scanners such as Trivy read this version. Without it, a plain `go build` records a `v1.1000.x` pseudo-version, because the module path has no `/v4` suffix, and the scanners report advisories that this release has already fixed. `./build.sh` and the official Docker image set the version the same way.
 
 1. [Sign in to the admin console](/docs/basic/server-installation#sign-in) at `http://localhost:8000`.
 
